@@ -8,33 +8,48 @@ import UploadedImage from "@/components/ui/UploadedImage";
 
 const PLACEHOLDER_IMAGE = "/carousel-img/image-1.png";
 
-const cardContent = ({ product }: ICardElementProps) => (
-  <>
-    <div className="relative w-full h-48 sm:h-52 md:h-56 lg:h-60">
-      <UploadedImage
-        src={product.image || ""}
-        alt={product.title}
-        fill
-        className="rounded-t-xl md:rounded-t-2xl object-cover transform transition-transform duration-700"
-      />
-      <div className="pointer-events-none absolute inset-0 opacity-0 to-transparent transition-opacity duration-500" />
-    </div>
-    <div className="flex flex-col gap-1.5 md:gap-2 justify-center items-center p-3 md:p-4">
-      <h2 className="text-center text-sm sm:text-base md:text-lg font-medium text-button transition-colors duration-300">
-        {product.title}
-      </h2>
-      {product.standards || product.category?.title && (
-        <p className="text-center text-xs sm:text-sm font-normal text-button/80 transition-opacity duration-300 group-hover:opacity-90">
-          {product.standards || product.category?.title}
-        </p>
-      )}
-      <span className="relative z-10 inline-flex items-center justify-center rounded-md bg-primary px-4 sm:px-5 md:px-6 py-1.5 sm:py-2 text-xs sm:text-sm md:text-base font-semibold text-primary-foreground transition-all duration-300 group-hover:scale-105 mt-1">
-        اطلاعات بیشتر
-        <ArrowRight className="ml-1.5 sm:ml-2 w-3 h-3 sm:w-4 sm:h-4 text-white transition-transform duration-300 group-hover:translate-x-1" />
-      </span>
-    </div>
-  </>
-);
+const cardContent = ({ product }: ICardElementProps) => {
+  const intro = product.standards || product.category?.title || "";
+  const snippet = intro.length > 120 ? intro.slice(0, 120).trim() + "…" : intro;
+
+  return (
+    <>
+      <div className="relative w-full h-48 sm:h-52 md:h-56 lg:h-60">
+        {product.image ? (
+          <UploadedImage
+            src={product.image}
+            alt={product.title}
+            fill
+            className="rounded-t-xl md:rounded-t-2xl object-cover transform transition-transform duration-700"
+          />
+        ) : (
+          <Image
+            src={PLACEHOLDER_IMAGE}
+            alt={product.title}
+            fill
+            className="rounded-t-xl md:rounded-t-2xl object-cover transform transition-transform duration-700"
+            sizes="(max-width: 640px) 85vw, (max-width: 768px) 60vw, (max-width: 1024px) 45vw, 33vw"
+          />
+        )}
+        <div className="pointer-events-none absolute inset-0 opacity-0 to-transparent transition-opacity duration-500" />
+      </div>
+      <div className="flex flex-1 flex-col items-center gap-1.5 p-3 md:gap-2 md:p-4">
+        <h2 className="text-center text-sm sm:text-base md:text-lg font-medium text-button transition-colors duration-300">
+          {product.title}
+        </h2>
+        {snippet && (
+          <p className="text-center text-xs sm:text-sm font-normal text-button/80 transition-opacity duration-300 group-hover:opacity-90">
+            {snippet}
+          </p>
+        )}
+        <span className="relative z-10 mt-auto inline-flex items-center justify-center rounded-md bg-primary px-4 py-1.5 text-xs font-semibold text-primary-foreground transition-all duration-300 group-hover:scale-105 sm:px-5 sm:py-2 sm:text-sm md:px-6 md:text-base">
+          اطلاعات بیشتر
+          <ArrowRight className="ml-1.5 sm:ml-2 w-3 h-3 sm:w-4 sm:h-4 text-white transition-transform duration-300 group-hover:translate-x-1" />
+        </span>
+      </div>
+    </>
+  );
+};
 
 export default function CardElement({ product }: ICardElementProps) {
   const wrapperClass =

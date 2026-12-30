@@ -6,19 +6,23 @@ import CarouselHero from "@/components/carousel/Carousel";
 import CallSection from "@/components/call-us/CallSection";
 import Calculator from "@/components/calculator/Calculator";
 import CategoryGrid from "@/components/categories/Categories";
+import ArticleCards from "@/components/articles/ArticleCards";
 import IndustriesCarousel from "@/components/feature/Feature";
 import AnimatedSection from "@/components/ui/animated-section";
 import { getCategoriesForSite } from "@/lib/cms/categoryApi";
+import { getArticlesForSite } from "@/lib/cms/articleApi";
 import { getSiteWebsiteContent } from "@/lib/dev/getData";
 import { getProductsForSite } from "@/lib/cms/producstsApi";
 
 export default async function Home() {
-  const [categories, siteContent, productsRes] = await Promise.all([
+  const [categories, siteContent, productsRes, articlesRes] = await Promise.all([
     getCategoriesForSite(),
     getSiteWebsiteContent(),
     getProductsForSite({ limit: 20 }),
+    getArticlesForSite({ page: 1, limit: 4 }),
   ]);
   const products = productsRes.success ? productsRes.data : [];
+  const articles = articlesRes.success ? articlesRes.data : [];
   return (
     <section>
       <AnimatedSection
@@ -34,7 +38,7 @@ export default async function Home() {
       </AnimatedSection>
 
       <AnimatedSection delay={0.05}>
-        <Cards products={products} />
+        <ArticleCards articles={articles} />
       </AnimatedSection>
 
       <AnimatedSection delay={0.05}>
@@ -42,17 +46,19 @@ export default async function Home() {
       </AnimatedSection>
 
       <AnimatedSection delay={0.05}>
+        <Cards products={products} />
+      </AnimatedSection>
+
+      <AnimatedSection delay={0.05}>
         <Calculator categories={categories} products={products} />
       </AnimatedSection>
 
       <AnimatedSection delay={0.05}>
-        <About/>
+        <About />
       </AnimatedSection>
 
       <AnimatedSection delay={0.05} variant="scale">
-        <IndustriesCarousel
-         
-        />
+        <IndustriesCarousel />
       </AnimatedSection>
 
       <AnimatedSection delay={0.05}>
@@ -60,7 +66,7 @@ export default async function Home() {
       </AnimatedSection>
 
       <AnimatedSection delay={0.05}>
-        <CallSection  />
+        <CallSection />
       </AnimatedSection>
     </section>
   );

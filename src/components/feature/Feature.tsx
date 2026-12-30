@@ -60,6 +60,16 @@ export default function IndustriesCarousel() {
     }
   }, [items, current]);
 
+  useEffect(() => {
+    if (items.length < 2) return;
+
+    const timer = window.setInterval(() => {
+      setCurrent((prev) => (prev + 1) % items.length);
+    }, 3000);
+
+    return () => window.clearInterval(timer);
+  }, [items.length]);
+
   if (loading && apiItems.length === 0 && INDUSTRIES_CAROUSEL.length === 0) {
     return (
       <section className="w-full py-12 bg-[#eaf1f4]">

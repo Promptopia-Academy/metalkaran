@@ -1,4 +1,4 @@
-import { authHeaders } from "@/utils/apiHelper";
+import { apiUrl, authHeaders } from "@/utils/apiHelper";
 
 export type HeroSlide = {
   id: number;
@@ -9,7 +9,8 @@ export type HeroSlide = {
 const BASE_URL = "/api/cms/hero-sections";
 
 export async function getHeroSections(): Promise<HeroSlide[]> {
-  const res = await fetch(BASE_URL, {
+  const res = await fetch(apiUrl(BASE_URL), {
+    headers: authHeaders(),
     cache: "no-store",
   });
 
@@ -17,14 +18,15 @@ export async function getHeroSections(): Promise<HeroSlide[]> {
     throw new Error("خطا در دریافت اسلایدها");
   }
 
-  return res.json();
+  const raw = await res.json();
+  return (Array.isArray(raw) ? raw : raw?.data ?? []) as HeroSlide[];
 }
 
 export async function createHeroSection(data: {
   src: string;
   alt: string;
 }) {
-  const res = await fetch(BASE_URL, {
+  const res = await fetch(apiUrl(BASE_URL), {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -49,7 +51,7 @@ export async function updateHeroSection(
     alt: string;
   },
 ) {
-  const res = await fetch(`${BASE_URL}/${id}`, {
+  const res = await fetch(apiUrl(`${BASE_URL}/${id}`), {
     method: "PUT",
     headers: {
       "Content-Type": "application/json",
@@ -68,7 +70,7 @@ export async function updateHeroSection(
 }
 
 export async function deleteHeroSection(id: number) {
-  const res = await fetch(`${BASE_URL}/${id}`, {
+  const res = await fetch(apiUrl(`${BASE_URL}/${id}`), {
     method: "DELETE",
     headers: authHeaders(),
   });

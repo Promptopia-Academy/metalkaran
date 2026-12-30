@@ -38,8 +38,8 @@ export default function ArticleCard({ article }: IArticleCardProps) {
             />
           )}
         </div>
-        <div className="flex flex-col gap-1.5 md:gap-2 justify-center items-center p-3 md:p-4 flex-1">
-          <h2 className="text-center text-sm sm:text-base md:text-lg font-medium text-button line-clamp-2">
+        <div className="flex flex-1 flex-col items-center gap-1.5 p-3 md:gap-2 md:p-4">
+          <h2 className="text-center text-sm sm:text-base md:text-lg font-medium text-secondary-foreground line-clamp-2">
             {title}
           </h2>
           {snippet ? (
@@ -48,7 +48,7 @@ export default function ArticleCard({ article }: IArticleCardProps) {
             </p>
           ) : null}
           <span
-            className="relative z-10 inline-flex items-center justify-center rounded-md bg-primary px-4 sm:px-5 md:px-6 py-1.5 sm:py-2 text-xs sm:text-sm md:text-base font-semibold text-primary-foreground transition-all duration-300 group-hover:scale-105 mt-1"
+            className="relative z-10 mt-auto inline-flex items-center justify-center rounded-md bg-primary px-4 py-1.5 text-xs font-semibold text-primary-foreground transition-all duration-300 group-hover:scale-105 sm:px-5 sm:py-2 sm:text-sm md:px-6 md:text-base"
             aria-hidden
           >
             اطلاعات بیشتر

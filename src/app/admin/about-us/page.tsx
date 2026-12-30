@@ -1,22 +1,11 @@
 "use client";
-import { getAboutUsWhyUs, updateAboutUsWhyUs } from "@/lib/cms/aboutUsWhyUsApi";
-
 import {
-  getAboutUsCards,
-  createAboutUsCard,
-  updateAboutUsCard,
-  deleteAboutUsCard,
-} from "@/lib/cms/aboutUsCardsApi";
+  getAboutUsPageData,
+  updateAboutUsPageData,
+} from "@/lib/cms/pageApi";
 
 import Image from "next/image";
 import { uploadImage } from "@/lib/cms/uploadImageApi";
-
-import {
-  getAboutUsDescriptions,
-  createAboutUsDescription,
-  updateAboutUsDescription,
-  deleteAboutUsDescription,
-} from "@/lib/cms/aboutUsDesApi";
 
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -56,21 +45,18 @@ export default function AdminAboutUsPage() {
   useEffect(() => {
     const load = async () => {
       try {
-        const [whyUs, cardsData, descData] = await Promise.all([
-          getAboutUsWhyUs(),
-          getAboutUsCards(),
-          getAboutUsDescriptions(),
-        ]);
+        const aboutUsData = await getAboutUsPageData();
+        setData(aboutUsData);
 
-        if (whyUs.length > 0) {
+        if (aboutUsData?.whyUs) {
           setForm({
-            whyUsTitle: whyUs[0].title,
-            whyUsDescription: whyUs[0].description,
+            whyUsTitle: aboutUsData.whyUs.title,
+            whyUsDescription: aboutUsData.whyUs.description,
           });
         }
 
-        setCards(cardsData);
-        setDescriptions(descData);
+        setCards(aboutUsData?.aboutUsCards ?? []);
+        setDescriptions(aboutUsData?.aboutUsDescription ?? []);
       } catch (err) {
         console.error(err);
       } finally {
@@ -94,61 +80,36 @@ export default function AdminAboutUsPage() {
     setLoading(true);
 
     try {
-      // چرا ما
-      const whyUsList = await getAboutUsWhyUs();
+      const aboutUsCards = cards
+        .filter((card) => !deletedCardIds.includes(card.id))
+        .map((card) =>
+          card.id > 0
+            ? { id: card.id, title: card.title, image: card.image }
+            : { title: card.title, image: card.image },
+        );
+      const aboutUsDescription = descriptions
+        .filter((desc) => !deletedDescIds.includes(desc.id))
+        .map((desc) => {
+          const payload = {
+            image: desc.image,
+            alt: desc.alt,
+            width: Number(desc.width),
+            height: Number(desc.height),
+            title: desc.title,
+            contentClassName: desc.contentClassName,
+            description: desc.description,
+          };
+          return desc.id > 0 ? { id: desc.id, ...payload } : payload;
+        });
 
-      if (whyUsList.length > 0 && typeof whyUsList[0].id === "number") {
-        await updateAboutUsWhyUs(whyUsList[0].id, {
+      await updateAboutUsPageData({
+        whyUs: {
           title: form.whyUsTitle,
           description: form.whyUsDescription,
-        });
-      }
-
-      // حذف کارت‌ها
-      for (const id of deletedCardIds) {
-        await deleteAboutUsCard(id);
-      }
-
-      // حذف توضیحات
-      for (const id of deletedDescIds) {
-        await deleteAboutUsDescription(id);
-      }
-
-      // کارت‌های جدید یا ویرایش شده (به غیر از حذف‌شده‌ها)
-      for (const card of cards.filter((c) => !deletedCardIds.includes(c.id))) {
-        if (card.id < 0) {
-          await createAboutUsCard({
-            title: card.title,
-            image: card.image,
-          });
-        } else if (typeof card.id === "number") {
-          await updateAboutUsCard(card.id, {
-            title: card.title,
-            image: card.image,
-          });
-        }
-      }
-
-      // توضیحات جدید یا ویرایش شده
-      for (const desc of descriptions.filter(
-        (d) => !deletedDescIds.includes(d.id),
-      )) {
-        const payload = {
-          image: desc.image,
-          alt: desc.alt,
-          width: Number(desc.width),
-          height: Number(desc.height),
-          title: desc.title,
-          contentClassName: desc.contentClassName,
-          description: desc.description,
-        };
-
-        if (desc.id < 0) {
-          await createAboutUsDescription(payload as any);
-        } else {
-          await updateAboutUsDescription(desc.id, payload as any);
-        }
-      }
+        },
+        aboutUsCards,
+        aboutUsDescription,
+      } as IAboutUsPageData);
 
       alert("ذخیره شد");
     } catch (err) {

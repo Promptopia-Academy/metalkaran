@@ -1,4 +1,4 @@
-import { authHeaders } from "@/utils/apiHelper";
+import { apiUrl, authHeaders, toCamelCase } from "@/utils/apiHelper";
 import type { ICompanySocialLink } from "@/types/type";
 
 const BASE_URL = "/api/cms/company-social-links";
@@ -8,9 +8,10 @@ type ICompanySocialLinkApi = Omit<ICompanySocialLink, "id">;
 export async function getAllCompanySocialLinks(): Promise<
   ICompanySocialLink[]
 > {
-  const res = await fetch(BASE_URL, {
+  const res = await fetch(apiUrl(BASE_URL), {
     method: "GET",
     headers: {
+      ...authHeaders(),
       "Content-Type": "application/json",
     },
   });
@@ -20,13 +21,15 @@ export async function getAllCompanySocialLinks(): Promise<
     throw new Error(errorData.error || "Failed to fetch company social links");
   }
 
-  return res.json();
+  const raw = await res.json();
+  const items = Array.isArray(raw) ? raw : raw?.data ?? [];
+  return toCamelCase<ICompanySocialLink[]>(items);
 }
 
 export async function createCompanySocialLink(
   data: ICompanySocialLinkApi,
 ): Promise<{ id: number; message: string }> {
-  const res = await fetch(BASE_URL, {
+  const res = await fetch(apiUrl(BASE_URL), {
     method: "POST",
     headers: {
       ...authHeaders(),
@@ -47,7 +50,7 @@ export async function updateCompanySocialLink(
   id: number,
   data: ICompanySocialLinkApi,
 ): Promise<{ message: string }> {
-  const res = await fetch(`${BASE_URL}/${id}`, {
+  const res = await fetch(apiUrl(`${BASE_URL}/${id}`), {
     method: "PUT",
     headers: {
       ...authHeaders(),
@@ -67,7 +70,7 @@ export async function updateCompanySocialLink(
 export async function deleteCompanySocialLink(
   id: number,
 ): Promise<{ message: string }> {
-  const res = await fetch(`${BASE_URL}/${id}`, {
+  const res = await fetch(apiUrl(`${BASE_URL}/${id}`), {
     method: "DELETE",
     headers: {
       ...authHeaders(),

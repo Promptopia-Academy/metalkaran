@@ -133,6 +133,7 @@ export function AdminHeroCarousel() {
 
             <div className="flex gap-3">
               <Button
+                type="button"
                 onClick={() => handleUpdate(slide)}
                 disabled={savingId === slide.id}
               >
@@ -141,6 +142,7 @@ export function AdminHeroCarousel() {
               </Button>
 
               <Button
+                type="button"
                 variant="destructive"
                 onClick={() => handleDelete(slide.id)}
               >
@@ -193,7 +195,7 @@ export function AdminHeroCarousel() {
             />
           </div>
 
-          <Button onClick={handleCreate}>
+          <Button type="button" onClick={handleCreate}>
             <Plus className="w-4 h-4 ml-2" />
             افزودن اسلاید
           </Button>

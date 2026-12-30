@@ -133,6 +133,7 @@ export function AdminIndustriesCarousel() {
 
             <div className="flex gap-3">
               <Button
+                type="button"
                 onClick={() => handleUpdate(item)}
                 disabled={savingId === item.id}
               >
@@ -141,6 +142,7 @@ export function AdminIndustriesCarousel() {
               </Button>
 
               <Button
+                type="button"
                 variant="destructive"
                 onClick={() => handleDelete(item.id)}
               >
@@ -192,7 +194,7 @@ export function AdminIndustriesCarousel() {
             />
           </div>
 
-          <Button onClick={handleCreate}>
+          <Button type="button" onClick={handleCreate}>
             <Plus className="w-4 h-4 ml-2" />
             افزودن آیتم
           </Button>

@@ -7,7 +7,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { useEffect, useState } from "react";
-import { getQuestions } from "@/lib/dev/getData";
+import { getSiteQuestions } from "@/lib/dev/getData";
 
 export function QuestionSection({
   title = "سوالات متداول",
@@ -17,7 +17,7 @@ export function QuestionSection({
   const load = async () => {
     try {
       setLoading(true);
-      const data = await getQuestions();
+      const data = await getSiteQuestions();
       setQuestions(data);
     } catch (err) {
       alert(err instanceof Error ? err.message : "خطا در دریافت سوالات");
@@ -37,22 +37,21 @@ export function QuestionSection({
       <Accordion
         type="single"
         collapsible
-        className="w-full flex flex-col gap-6 justify-center items-center py-10 sm:flex-row sm:flex-wrap"
+        className="mx-auto flex w-full max-w-3xl flex-col gap-3 py-10"
+        dir="rtl"
       >
         {questions?.map((item) => (
           <AccordionItem
             key={item.id}
             value={`item-${item.id}`}
-            className="flex flex-col bg-white rounded-2xl gap-4"
+            className="overflow-hidden rounded-2xl border-0 bg-white shadow-sm"
           >
-            <div className="bg-[#1E78AA] flex justify-center items-center rounded-2xl text-white w-[380px]">
-              <AccordionTrigger>{item.question}</AccordionTrigger>
-            </div>
-            <div className="bg-white text-center w-[380px] rounded-2xl">
-              <AccordionContent className="flex flex-col gap-4 text-balance">
-                <p className="mt-1">{item.answer}</p>
-              </AccordionContent>
-            </div>
+            <AccordionTrigger className="w-full rounded-none bg-[#1E78AA] px-4 py-4 text-right text-white hover:no-underline">
+              <span className="flex-1 text-right">{item.question}</span>
+            </AccordionTrigger>
+            <AccordionContent className="bg-white px-4 text-right text-balance">
+              <p className="whitespace-pre-wrap leading-7">{item.answer}</p>
+            </AccordionContent>
           </AccordionItem>
         ))}
       </Accordion>

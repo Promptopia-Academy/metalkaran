@@ -1,5 +1,5 @@
 import { ICompanyInformation } from "@/types/type";
-import { authHeaders } from "@/utils/apiHelper";
+import { apiUrl, authHeaders } from "@/utils/apiHelper";
 
 type ICompanyInformationApi = {
   emailAddress: string;
@@ -10,7 +10,7 @@ type ICompanyInformationApi = {
 export async function getAllCompanyInformation(): Promise<
   ICompanyInformation[]
 > {
-  const res = await fetch("/api/cms/company-information", {
+  const res = await fetch(apiUrl("/api/cms/company-information"), {
     method: "GET",
     headers: {
       ...authHeaders(), // اضافه کردن هدرهای احراز هویت
@@ -23,14 +23,15 @@ export async function getAllCompanyInformation(): Promise<
     throw new Error(errorData.error || "Failed to fetch company information");
   }
 
-  return res.json();
+  const raw = await res.json();
+  return (Array.isArray(raw) ? raw : raw ? [raw] : []) as ICompanyInformation[];
 }
 
 // تابع برای ایجاد اطلاعات جدید شرکت
 export async function createCompanyInformation(
   data: ICompanyInformationApi,
 ): Promise<{ id: number; message: string }> {
-  const res = await fetch("/api/cms/company-information", {
+  const res = await fetch(apiUrl("/api/cms/company-information"), {
     method: "POST",
     headers: {
       ...authHeaders(),
@@ -52,7 +53,7 @@ export async function updateCompanyInformation(
   id: number,
   data: ICompanyInformationApi,
 ): Promise<{ message: string }> {
-  const res = await fetch(`/api/cms/company-information/${id}`, {
+  const res = await fetch(apiUrl(`/api/cms/company-information/${id}`), {
     method: "PUT",
     headers: {
       ...authHeaders(),
@@ -73,7 +74,7 @@ export async function updateCompanyInformation(
 export async function deleteCompanyInformation(
   id: number,
 ): Promise<{ message: string }> {
-  const res = await fetch(`/api/cms/company-information/${id}`, {
+  const res = await fetch(apiUrl(`/api/cms/company-information/${id}`), {
     method: "DELETE",
     headers: {
       ...authHeaders(),

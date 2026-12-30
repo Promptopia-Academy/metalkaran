@@ -333,7 +333,7 @@ export async function updateAboutUsPageData(data: IAboutUsPageData) {
 /** محتوای لندینگ برای ادمین. اگر CMS مسیر نداشت (۴۰۴)، از مسیر site بارگذاری می‌شود. */
 export async function getWebsiteContent(): Promise<IWebsiteContent | null> {
   try {
-    const res = await fetch("/api/cms/website-content", {
+    const res = await fetch(apiUrl("/api/cms/website-content"), {
       headers: authHeaders(),
       cache: "no-store",
     });
