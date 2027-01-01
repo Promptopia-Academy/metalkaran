@@ -7,7 +7,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { useEffect, useState } from "react";
-import { getQuestions } from "@/lib/dev/getData";
+import { getQuestions } from "@/lib/cms/questionsApi";
 
 export function QuestionSection({
   title = "سوالات متداول",
