@@ -19,7 +19,7 @@ export default async function Home() {
     getCategoriesForSite(),
     getSiteWebsiteContent(),
     getProductsForSite({ limit: 20 }),
-    getArticlesForSite({ page: 1, limit: 4 }),
+    getArticlesForSite({ page: 1, limit: 10 }),
   ]);
   const products = productsRes.success ? productsRes.data : [];
   const articles = articlesRes.success ? articlesRes.data : [];
