@@ -153,7 +153,7 @@ export async function getArticleById(id: number): Promise<(IArticle & {
   }
 }
 
-/** برای سایت: لیست مقالات (بدون auth) */
+/** لیست مقالات برای نمایش در سایت */
 export async function getArticlesForSite(params?: {
   page?: number;
   limit?: number;
@@ -163,7 +163,7 @@ export async function getArticlesForSite(params?: {
   pagination: Pagination | null;
 }> {
   try {
-    const res = await fetch(apiUrl("/api/site/articles"), { cache: "no-store" });
+    const res = await fetch(apiUrl("/api/cms/articles"), { cache: "no-store" });
     if (!res.ok) throw new Error("خطا در دریافت مقالات");
     const raw = await res.json();
     const data = Array.isArray(raw) ? raw : raw?.data ?? [];
@@ -190,10 +190,10 @@ export async function getArticlesForSite(params?: {
   }
 }
 
-/** برای سایت: یک مقاله با id از مسیر عمومی و بدون احراز هویت */
+/** دریافت یک مقاله برای صفحه جزئیات */
 export async function getArticleByIdForSite(id: number): Promise<IArticle | null> {
   try {
-    const res = await fetch(apiUrl(`/api/site/articles/${id}`), { cache: "no-store" });
+    const res = await fetch(apiUrl(`/api/cms/articles/${id}`), { cache: "no-store" });
     if (res.status === 404) return null;
     if (!res.ok) throw new Error("خطا در دریافت مقاله");
     const data = await res.json();

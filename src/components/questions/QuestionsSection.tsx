@@ -44,7 +44,7 @@ export function QuestionSection({
           <AccordionItem
             key={item.id}
             value={`item-${item.id}`}
-            className="overflow-hidden rounded-2xl border-0 bg-white shadow-sm"
+            className="mx-auto w-full max-w-[390px] overflow-hidden rounded-2xl border-0 bg-white text-right shadow-sm"
           >
             <AccordionTrigger className="w-full rounded-none bg-[#1E78AA] px-4 py-4 text-right text-white hover:no-underline">
               <span className="flex-1 text-right">{item.question}</span>
