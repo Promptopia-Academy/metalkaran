@@ -7,7 +7,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { useEffect, useState } from "react";
-import { getSiteQuestions } from "@/lib/dev/getData";
+import { getQuestions } from "@/lib/dev/getData";
 
 export function QuestionSection({
   title = "سوالات متداول",
@@ -17,7 +17,7 @@ export function QuestionSection({
   const load = async () => {
     try {
       setLoading(true);
-      const data = await getSiteQuestions();
+      const data = await getQuestions();
       setQuestions(data);
     } catch (err) {
       alert(err instanceof Error ? err.message : "خطا در دریافت سوالات");
